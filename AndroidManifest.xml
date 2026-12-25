@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.musthafa.voicetyper"
+    android:versionCode="18"
+    android:versionName="0.0">
+    <uses-sdk android:minSdkVersion="27" android:targetSdkVersion="35" />
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="Accessible Voice Typer"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name="com.musthafa.voicetyper.MainActivity"
+            android:label="Accessible Voice Typer"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.musthafa.voicetyper.LanguageActivity"
+            android:label="Language"
+            android:exported="false"
+            android:parentActivityName="com.musthafa.voicetyper.MainActivity" />
+
+        <activity
+            android:name="com.musthafa.voicetyper.ProjectsActivity"
+            android:label="Projects"
+            android:exported="false"
+            android:parentActivityName="com.musthafa.voicetyper.MainActivity" />
+
+        <activity
+            android:name="com.musthafa.voicetyper.AboutActivity"
+            android:label="About"
+            android:exported="false"
+            android:parentActivityName="com.musthafa.voicetyper.MainActivity" />
+    </application>
+</manifest>
